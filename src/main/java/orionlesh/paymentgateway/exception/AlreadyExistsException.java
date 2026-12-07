@@ -1,7 +1,9 @@
 package orionlesh.paymentgateway.exception;
 
-public class AlreadyExistsException extends RuntimeException {
+import org.springframework.http.HttpStatus;
+
+public class AlreadyExistsException extends DomainException {
     public AlreadyExistsException(String message) {
-        super(message);
+        super(message, HttpStatus.CONFLICT);
     }
 }

@@ -2,11 +2,10 @@ package orionlesh.paymentgateway.exception;
 
 import java.time.LocalDateTime;
 
-public record Error(
+public record ApiError(
         LocalDateTime timestamp,
         int status,
         String error,
-        String message,
         String path
 ) {
 }

@@ -4,6 +4,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import orionlesh.paymentgateway.exception.AlreadyExistsException;
+import orionlesh.paymentgateway.exception.NotFoundException;
 import orionlesh.paymentgateway.model.UserEntity;
 import orionlesh.paymentgateway.model.dto.CreateUserRequest;
 import orionlesh.paymentgateway.model.dto.UserDto;
@@ -26,7 +28,7 @@ public class UserService {
     public UserDto create(CreateUserRequest cut) {
         boolean exists = userRepository.existsByEmailIgnoreCase(cut.email());
         if (exists) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User with email: " + cut.email() + "already exists");
+            throw new AlreadyExistsException("User with email: " + cut.email() + "already exists");
         }
         UserEntity userEntity = new UserEntity(cut.email());
         userRepository.save(userEntity);
@@ -35,7 +37,7 @@ public class UserService {
     @Transactional
     public UserDto getUser(Long id) {
         UserEntity userEntity = userRepository.findById(id).orElseThrow(()->
-                new ResponseStatusException(HttpStatus.NOT_FOUND, "User with id: " + id + "not found"));
+                new NotFoundException("User with id: " + id + "not found"));
         return  userEntityMapper.convertEntityToDto(userEntity);
     }
     @Transactional

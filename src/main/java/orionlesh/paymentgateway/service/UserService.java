@@ -1,18 +1,13 @@
 package orionlesh.paymentgateway.service;
-
-import jakarta.transaction.Transactional;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 import orionlesh.paymentgateway.exception.AlreadyExistsException;
 import orionlesh.paymentgateway.exception.NotFoundException;
 import orionlesh.paymentgateway.model.UserEntity;
 import orionlesh.paymentgateway.model.dto.CreateUserRequest;
 import orionlesh.paymentgateway.model.dto.UserDto;
 import orionlesh.paymentgateway.model.dto.UserEntityMapper;
-import orionlesh.paymentgateway.repository.PaymentRepository;
 import orionlesh.paymentgateway.repository.UserRepository;
-
 import java.util.List;
 
 @Service

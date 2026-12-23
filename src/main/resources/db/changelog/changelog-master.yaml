@@ -3,3 +3,7 @@ databaseChangeLog:
       file: classpath:db/changelog/sql/001-create-payments.sql
   - include:
       file: classpath:db/changelog/sql/002-create-users.sql
+  - include:
+      file: classpath:db/changelog/sql/003-rename-payments-id.sql
+  - include:
+      file: classpath:db/changelog/sql/004-payment-status-lifecycle.sql

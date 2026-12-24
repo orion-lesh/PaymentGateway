@@ -28,9 +28,9 @@ public class PaymentController {
     public PaymentDto create(@Valid @RequestBody CreatePaymentRequest createPaymentRequest) {
         return paymentService.createPayment(createPaymentRequest);
     }
-    @PostMapping("/{id}/confirm")
-    public PaymentDto confirm(@PathVariable Long id) {
-        return paymentService.confirmPayment(id);
+    @PostMapping("/{id}/cancel")
+    public PaymentDto cancel(@PathVariable Long id) {
+        return paymentService.cancelPayment(id);
     }
 
 

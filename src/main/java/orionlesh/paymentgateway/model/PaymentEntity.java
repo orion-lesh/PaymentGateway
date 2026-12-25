@@ -45,9 +45,24 @@ public class PaymentEntity {
     @Column(name = "version", nullable = false)
     private Long version;
 
-    public PaymentEntity(Long userId, BigDecimal amount) {
+    @Column(name = "currency", nullable = false, length = 3)
+    @Enumerated(EnumType.STRING)
+    private Currency currency;
+
+    @Column(name = "idempotency_key", unique = true)
+    private String idempotencyKey;
+
+    @Column(name = "stripe_payment_intent_id", unique = true)
+    private String stripePaymentIntentId;
+
+    @Column(name = "failure_reason", length = 500)
+    private String failureReason;
+
+    public PaymentEntity(Long userId, BigDecimal amount, Currency currency, String idempotencyKey) {
         this.userId = userId;
         this.amount = amount;
+        this.currency = currency;
+        this.idempotencyKey = idempotencyKey;
         this.paymentStatus = PaymentStatus.PENDING;
     }
 
@@ -60,5 +75,12 @@ public class PaymentEntity {
                     "Cannot change status of payment " + paymentId + " from " + paymentStatus + " to " + target);
         }
         this.paymentStatus = target;
+    }
+    public void attachProviderPayment(String stripePaymentIntentId) {
+        if (this.stripePaymentIntentId == null) {
+            this.stripePaymentIntentId = stripePaymentIntentId;
+        } else if (!this.stripePaymentIntentId.equals(stripePaymentIntentId)) {
+            throw new IllegalStateException("Payment " + paymentId + " is already linked to " + this.stripePaymentIntentId);
+        }
     }
 }

@@ -7,3 +7,5 @@ databaseChangeLog:
       file: classpath:db/changelog/sql/003-rename-payments-id.sql
   - include:
       file: classpath:db/changelog/sql/004-payment-status-lifecycle.sql
+  - include:
+      file: classpath:db/changelog/sql/005-stripe-fields.sql

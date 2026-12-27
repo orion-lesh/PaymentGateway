@@ -12,6 +12,7 @@ public class PaymentEntityMapper {
                 paymentEntity.getPaymentId(),
                 paymentEntity.getUserId(),
                 paymentEntity.getAmount(),
+                paymentEntity.getCurrency(),
                 paymentEntity.getPaymentStatus(),
                 paymentEntity.getCreatedAt(),
                 paymentEntity.getUpdatedAt()
